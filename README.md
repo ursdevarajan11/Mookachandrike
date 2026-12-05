@@ -1,45 +1,114 @@
-# ಮೂಕಚಂದ್ರಿಕೆ – ಜ್ಞಾನಪೀಠ
+# 🌺 ಮೂಕಚಂದ್ರಿಕೆ – ಜ್ಞಾನಪೀಠ (Mookachandrike – Jnanapeetha)
 
-ಕನ್ನಡ ಸಾಹಿತ್ಯ ಸಮುದಾಯಕ್ಕಾಗಿ ನಿರ್ಮಿಸಿದ React ಮತ್ತು Vite ಆಧಾರಿತ ಮುಂಭಾಗದ ವೆಬ್‌ಸೈಟ್.
-ಮೂಕಚಂದ್ರಿಕೆ – ಜ್ಞಾನಪೀಠ is a Kannada literary community web platform for sharing poems, stories, essays, cultural events, and gallery memories, with member authentication and a role-restricted admin dashboard.
+> *"ಜ್ಞಾನದ ದೀಪ ಬೆಳಗಿಸೋಣ; ಕನ್ನಡದ ಕಂಪನ್ನು ಎಲ್ಲೆಡೆ ಹರಡೋಣ!"* 🌼
 
-## ಚಾಲನೆ
+**🌐 Live Demo:** [https://mookachandrike.netlify.app](https://mookachandrike.netlify.app)
 
-```text
+A Kannada literary community web application built with **React 19**, **Vite**, and **React Router**. Designed as a digital home for Kannada literature enthusiasts, the platform brings together community writings, cultural activities, photo galleries, member accounts, and an administrative management interface—all tailored for Kannada readers and writers.
+
+---
+
+## ✨ Features
+
+### Public & Member Experience
+- **ಮುಖಪುಟ (Home):** Community introduction, welcome message, and highlights.
+- **ಸಾಹಿತ್ಯ ಮತ್ತು ಬರಹಗಳು (Writings):** Browse community literary pieces and submit writings with file attachment support.
+- **ನಮ್ಮ ಚಟುವಟಿಕೆಗಳು (Activities):** Literary programs, competitions, and Kannada celebrations.
+- **ಚಿತ್ರಸಂಪುಟ (Gallery):** Community memories, posters, and photographs.
+- **ಸಂಪರ್ಕಿಸಿ (Contact):** Community contact details and inquiry access.
+- **ಸದಸ್ಯರ ಖಾತೆ (Member Pages & Protected Routes):** Member-only views protected through client-side route guards and authentication context.
+
+### Admin Experience
+- **ನಿರ್ವಾಹಕರ ಪುಟ (Admin Dashboard):** Dedicated administrative routes and management views for overseeing community content, submissions, and notifications.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework:** React 19
+- **Build Tool:** Vite
+- **Routing:** React Router
+- **State Management:** React Context API (`AuthContext`, `DataContext`)
+- **Client-Side Storage:** Browser Storage & IndexedDB (for writing attachments)
+- **Deployment:** Netlify
+- **Language & Typography:** Kannada Unicode support
+
+---
+
+## 📁 Architecture & Key Files
+
+| File | Responsibility |
+| :--- | :--- |
+| `package.json` | Project dependencies and npm scripts (`dev`, `lint`, `build`) |
+| `App.jsx` | Application router connecting public pages, member-protected routes, admin routes, and shared context providers |
+| `PublicPages.jsx` | Homepage, writings, activities, gallery, contact, and member-facing pages |
+| `AdminPages.jsx` | Admin dashboard and community content management pages |
+| `AuthContext.jsx` | Member and admin authentication state and login/logout logic |
+| `DataContext.jsx` | Centralized management of site content and user notifications |
+| `writingAttachmentStore.js` | IndexedDB wrapper for storing and retrieving writing attachments |
+| `initialKannadaData.js` | Seeded initial Kannada content and demo account data |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v18+ recommended)
+- npm
+
+### Run Locally
+
+```bash
+# 1. Clone the repository
+git clone [https://github.com/](https://github.com/)<your-github-username>/Mookachandrike.git
+
+# 2. Navigate into the project folder
+cd Mookachandrike
+
+# 3. Install dependencies
 npm install
+
+# 4. Start the Vite development server
 npm run dev
 ```
 
-ಉತ್ಪಾದನಾ ನಿರ್ಮಾಣ ಮತ್ತು ಪರಿಶೀಲನೆಗಾಗಿ:
+### Validation & Production Build
 
-```text
+```bash
+# Run ESLint checks
 npm run lint
+
+# Build for production
 npm run build
 ```
 
-## ಸ್ಥಳೀಯ ನಿರ್ವಾಹಕ ಪ್ರಾತ್ಯಕ್ಷಿಕೆ
+---
 
-1. ಮುಖಪುಟದ ಸಂಚರಣೆಯಲ್ಲಿ **ನಿರ್ವಾಹಕರ ಪುಟ** ತೆರೆಯಿರಿ.
-2. ಲಾಗಿನ್ ಪುಟದಲ್ಲಿ ಸ್ಥಿರ ಇಮೇಲ್, ಖಾಲಿ ಖಾಸಗಿ ನಿರ್ವಾಹಕ ಹೆಸರು ಕ್ಷೇತ್ರ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಇರುತ್ತವೆ; ನೋಂದಣಿ ಫಾರ್ಮ್ ಇಲ್ಲ.
-3. ಈಗಾಗಲೇ ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಉಳಿಸಿರುವ ನಿರ್ವಾಹಕ ಖಾತೆಯ ಖಾಸಗಿ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಬಳಸಿ. ಖಾಸಗಿ ಹೆಸರನ್ನು ಪುಟದಲ್ಲಿ ತೋರಿಸಲಾಗುವುದಿಲ್ಲ; ಹಳೆಯ ಖಾತೆಯ ಹೆಸರಿನ hash ಅನ್ನು ಯಶಸ್ವಿ ಲಾಗಿನ್ ನಂತರ ನವೀಕರಿಸಲಾಗುತ್ತದೆ.
-4. ನಿರ್ವಾಹಕರ ಸೆಷನ್ ಪುಟ ಮರುಲೋಡ್ ಮಾಡಿದಾಗ ಮರುಸ್ಥಾಪನೆಯಾಗುವುದಿಲ್ಲ; ಮರುಲೋಡ್ ಅಥವಾ ಲಾಗ್ ಔಟ್ ನಂತರ ಮತ್ತೆ ಲಾಗಿನ್ ಮಾಡಿ. ನಿರ್ಗಮಿಸಲು ನಿರ್ವಾಹಕ ಫಲಕದ **ಲಾಗ್ ಔಟ್** ಬಳಸಿ.
-5. ಮುಖಪುಟದಲ್ಲಿ **ಮೂಕಚಂದ್ರಿಕೆ – ಜ್ಞಾನಪೀಠ** ಶೀರ್ಷಿಕೆಯ ಕೆಳಗಿನ `❋` ಆಯ್ಕೆ ಮಾಡಿದರೆ ನಿರ್ವಾಹಕ ವಿವರಗಳ ಮರುಹೊಂದಿಕೆ ಪುಟ ತೆರೆಯುತ್ತದೆ. PIN ಪರಿಶೀಲನೆಯ ನಂತರ ಹೊಸ ಖಾಸಗಿ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಬಹುದು; ಇದು ವೆಬ್‌ಸೈಟ್‌ನ ಇತರ ಮಾಹಿತಿಯನ್ನು ಅಳಿಸುವುದಿಲ್ಲ.
-6. ನಿರ್ವಾಹಕರ ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಲಾಗಿನ್ ಆದ ನಂತರ `/admin/profile`ನಲ್ಲಿ ಬದಲಾಯಿಸಬಹುದು; ಈಗಿನ ಪಾಸ್‌ವರ್ಡ್ ಅಗತ್ಯ.
-7. `/admin/profile`ನಲ್ಲಿ ಹೆಸರು, ಊರು, ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು 1 MB ವರೆಗಿನ ಪ್ರೊಫೈಲ್ ಚಿತ್ರವನ್ನು ಸೇರಿಸಿ ಉಳಿಸಬಹುದು. ಚಿತ್ರ ನಿರ್ವಾಹಕ ಫಲಕದ ಗುರುತಿನಲ್ಲೂ ಕಾಣಿಸುತ್ತದೆ.
-8. `/admin/settings`ನ **ಸಾರ್ವಜನಿಕ ತಾಣದ ವಿವರಗಳು** ವಿಭಾಗದಲ್ಲಿ ತಾಣದ ಮಾಹಿತಿಯನ್ನು ಬದಲಿಸಿ **ಬದಲಾವಣೆ ಉಳಿಸಿ** ಒತ್ತಿ.
+## ⚠️ Important Notes & Current Limitations
 
-ಇದು ಪ್ರಾತ್ಯಕ್ಷಿಕೆ ಮಾತ್ರ: PIN, ಲಾಗಿನ್ ಮತ್ತು ನಿರ್ವಹಣಾ ಅನುಮತಿಗಳು ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಪರಿಶೀಲನೆಯಾಗುತ್ತವೆ; ನೈಜ ಸರ್ವರ್ ಭದ್ರತೆ ಅಥವಾ ಎರಡು-ಹಂತದ ದೃಢೀಕರಣ ಇಲ್ಲ. PINಗೆ ಕಡಿಮೆ ಸಂಖ್ಯೆಯ ಆಯ್ಕೆಗಳಿರುವುದರಿಂದ ಅದನ್ನು ನೈಜ ಭದ್ರತಾ ರಕ್ಷಣೆಯಾಗಿ ಪರಿಗಣಿಸಬೇಡಿ. ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತು ಖಾಸಗಿ ಲಾಗಿನ್ ಹೆಸರಿನ hash ಹಾಗೂ ಖಾತೆ `localStorage`ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತವೆ. ಬರಹಗಳು, ಸದಸ್ಯರು, ಚಟುವಟಿಕೆಗಳು, ಚಿತ್ರಸಂಪುಟ, ಸಂದೇಶಗಳು ಮತ್ತು ತಾಣದ ಸೆಟ್ಟಿಂಗ್ಸ್‌ಗಳೂ ಆ ಬ್ರೌಸರ್‌ನಲ್ಲಷ್ಟೇ ಉಳಿಯುತ್ತವೆ. ಬೇರೆ ಸಾಧನಗಳಿಗೆ ಹಂಚಿಕೆಯಾಗುವುದಿಲ್ಲ; browser storage ಅಳಿಸಿದರೆ ಬದಲಾವಣೆಗಳು ಕಳೆದುಹೋಗಬಹುದು. ನೈಜ ಆಡಳಿತ ಅಥವಾ ಖಾಸಗಿ ಮಾಹಿತಿಗೆ ಈ ವಿಧಾನವನ್ನು ಬಳಸಬೇಡಿ.
+This repository currently runs as a **frontend browser-only prototype/demo**:
 
-## ಸದಸ್ಯರ ಪ್ರೊಫೈಲ್ ಮತ್ತು ಮೆಚ್ಚುಗೆ
+1. **Local-Only Persistence:** Accounts, content, and notifications are stored locally in the browser (with writing attachments saved in **IndexedDB**). Data does not sync across different users, browsers, or devices.
+2. **Admin Access on a Fresh Browser:** The seeded data in `initialKannadaData.js` currently includes a demo member account but **no default admin account**. Both admin login and recovery expect an existing admin record in browser storage, and the login screen does not currently include an admin registration flow.
+3. **Security Notice:** Authentication checks, recovery flows, and demo credentials currently live in frontend source code. **Do not use the demo credentials or this client-only setup to protect real private data in a live deployment.**
+4. **Testing:** `npm run lint` and `npm run build` pass cleanly; automated unit and end-to-end test suites have not been added yet.
 
-ಲಾಗಿನ್ ಮಾಡಿದ ಸದಸ್ಯರು **ನನ್ನ ಪ್ರೊಫೈಲ್** ಪುಟದಲ್ಲಿ ಹೆಸರು, ಊರು, ಜನ್ಮ ದಿನಾಂಕ ಮತ್ತು ಲಿಂಗವನ್ನು ಸೇರಿಸಿ ಅಥವಾ ನವೀಕರಿಸಬಹುದು. ಉದ್ಯೋಗ, ಪರಿಚಯ ಮತ್ತು 1 MB ವರೆಗಿನ ಪ್ರೊಫೈಲ್ ಚಿತ್ರ ಐಚ್ಛಿಕ; ಅವನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ತೆಗೆದುಹಾಕಬಹುದು. ಪ್ರೊಫೈಲ್ ಉಳಿಸಿದಾಗ ಹಿಂದಿನ ಪುಟಕ್ಕೆ ಮರಳುತ್ತದೆ. ನಿರ್ವಾಹಕರು **ಸದಸ್ಯರ ನಿರ್ವಹಣೆ**ಯಲ್ಲಿ ಪ್ರತಿ ಸದಸ್ಯರ ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್ ವಿವರಗಳನ್ನು ನೋಡಬಹುದು. ಸದಸ್ಯರು ತಮ್ಮ ಖಾತೆಯನ್ನು ಅಳಿಸುವ ಆಯ್ಕೆ ಇಲ್ಲ. ಪ್ರೊಫೈಲ್ ಮತ್ತು ಮೆಚ್ಚುಗೆ ವಿವರಗಳು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಷ್ಟೇ ಉಳಿಯುತ್ತವೆ.
+---
 
-ಪ್ರತಿ ಸದಸ್ಯರು ಪ್ರತಿ ಬರಹಕ್ಕೆ ಒಂದು ಸಕ್ರಿಯ ಮೆಚ್ಚುಗೆಯನ್ನು ಮಾತ್ರ ನೀಡಬಹುದು. ಮತ್ತೆ ಒತ್ತಿದರೆ ಆ ಮೆಚ್ಚುಗೆಯನ್ನು ಹಿಂಪಡೆಯಲಾಗುತ್ತದೆ; ಮತ್ತೊಮ್ಮೆ ಒತ್ತಿದರೆ ಮರುಮೆಚ್ಚುಗೆ ನೀಡಬಹುದು. ಸಾಹಿತ್ಯ ಲೋಕ, ಚಟುವಟಿಕೆಗಳು ಮತ್ತು ಚಿತ್ರಸಂಪುಟವನ್ನು ನೋಡಲು ಸದಸ್ಯರಾಗಿ ಲಾಗಿನ್ ಆಗಿರಬೇಕು.
+## 🗺️ Roadmap for Live Deployment
 
-## ಬರಹಕ್ಕೆ ಕಡತ ಮತ್ತು ಕೊಂಡಿ ಲಗತ್ತುಗಳು
+- [ ] Integrate a real backend and database (such as Firebase Auth + Firestore or Supabase) for multi-user synchronization.
+- [ ] Enforce server-side role-based access control (RBAC) for admin routes and moderation actions.
+- [ ] Move all credentials and configuration keys to environment variables (`.env`) and remove hardcoded demo passwords.
+- [ ] Add automated tests (Vitest / React Testing Library) for authentication, routing, and IndexedDB storage.
 
-ಸದಸ್ಯರು ಬರಹ ಸಲ್ಲಿಸುವಾಗ ಹಲವು PDF, Word, ಚಿತ್ರ ಅಥವಾ ಪಠ್ಯ ಕಡತಗಳನ್ನು ಹಾಗೂ `http://` ಅಥವಾ `https://` ಕೊಂಡಿಗಳನ್ನು ಸೇರಿಸಬಹುದು. ಪ್ರತಿ ಕಡತದ ಮಿತಿ 722 MB. ಕಡತದ ವಿಷಯ IndexedDBಯಲ್ಲಿ ಮತ್ತು ಅದರ ಸಣ್ಣ ವಿವರಗಳು `localStorage`ನಲ್ಲಿ ಉಳಿಯುತ್ತವೆ; ಬ್ರೌಸರ್ ಮತ್ತು ಸಾಧನದ ಖಾಲಿ ಸಂಗ್ರಹ ಸ್ಥಳವೇ ನಿಜವಾಗಿ ಉಳಿಸಬಹುದಾದ ಗಾತ್ರವನ್ನು ನಿರ್ಧರಿಸುತ್ತದೆ. ಸಂಗ್ರಹ ಸ್ಥಳ ಸಾಲದಿದ್ದರೆ ಸಲ್ಲಿಕೆ ವಿಫಲವಾಗುತ್ತದೆ ಮತ್ತು ದೋಷವನ್ನು ತೋರಿಸಲಾಗುತ್ತದೆ.
+---
 
-ಈ ಲಗತ್ತುಗಳು ಸಲ್ಲಿಸಿದ ಅದೇ ಬ್ರೌಸರ್ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಮಾತ್ರ ಲಭ್ಯ; ಇತರ ಸಾಧನಗಳಿಗೆ ಅಥವಾ ಬಳಕೆದಾರರಿಗೆ ಸಿಂಕ್ ಆಗುವುದಿಲ್ಲ. ಸೈಟ್‌ನ ಬ್ರೌಸರ್ ಡೇಟಾವನ್ನು ಅಳಿಸಿದರೆ ಕಡತಗಳೂ ಕಳೆದುಹೋಗುತ್ತವೆ. ಅನುಮೋದಿತ ಬರಹಗಳ ಲಗತ್ತುಗಳನ್ನು ಓದುಗರು ಮತ್ತು ನಿರ್ವಾಹಕರು ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು; ಬರಹ ಅಳಿಸಿದಾಗ ಅದರ ಕಡತಗಳನ್ನೂ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.
+## 📬 Contact & Community
 
-ಈ ಯೋಜನೆಯಲ್ಲಿ ಬ್ಯಾಕೆಂಡ್ ಸೇವೆ ಇಲ್ಲ; ಸದಸ್ಯರ ಖಾತೆಗಳು ಮತ್ತು ವಿಷಯಗಳು ಸ್ಥಳೀಯ ಬ್ರೌಸರ್‌ನಲ್ಲಷ್ಟೇ ಉಳಿಯುತ್ತವೆ.
+- **Live Website:** [https://mookachandrike.netlify.app](https://mookachandrike.netlify.app)
+- **Email:** `mookachandrike@gmail.com`
+
+---
+
+*ಇಂತಿ ನಿಮ್ಮ, **ಮೂಕಚಂದ್ರಿಕೆ – ಜ್ಞಾನಪೀಠ*** ❤️
