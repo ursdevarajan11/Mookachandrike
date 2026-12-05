@@ -151,7 +151,6 @@ export function AuthProvider({ children }) {
       return { ok: false, message: 'ಭದ್ರತಾ PIN ಸರಿಯಾಗಿಲ್ಲ.' }
     }
     const account = users.find((item) => item.role === 'admin' && item.email?.toLowerCase() === ADMIN_EMAIL)
-    if (!account) return { ok: false, message: 'ನಿರ್ವಾಹಕ ಖಾತೆ ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ.' }
 
     const normalizedLoginName = typeof loginName === 'string' ? loginName.trim() : ''
     if (normalizedLoginName.length < 3) return { ok: false, message: 'ಖಾಸಗಿ ನಿರ್ವಾಹಕ ಹೆಸರು ಕನಿಷ್ಠ 3 ಅಕ್ಷರಗಳಿರಲಿ.' }
@@ -162,13 +161,24 @@ export function AuthProvider({ children }) {
       hashPassword(password),
     ])
     const updatedUsers = users.map((item) => {
-      if (item.id !== account.id) return item
+      if (!account || item.id !== account.id) return item
       const updatedAccount = { ...item, loginNameHash, passwordHash }
       delete updatedAccount.password
       return updatedAccount
     })
+    if (!account) {
+      updatedUsers.push({
+        id: 'admin-local',
+        name: normalizedLoginName,
+        email: ADMIN_EMAIL,
+        role: 'admin',
+        status: 'active',
+        loginNameHash,
+        passwordHash,
+      })
+    }
     saveUsers(updatedUsers)
-    if (user?.id === account.id) {
+    if (account && user?.id === account.id) {
       setUser(null)
       localStorage.removeItem(SESSION_KEY)
     }
